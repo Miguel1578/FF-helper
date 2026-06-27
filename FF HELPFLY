@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FF Helper</title>
+
+<meta name="description" content="Ferramentas para jogadores de Free Fire: Editor de HUD, Sensibilidade, Rotina de Treino e Guias.">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>FF HELPER</h1>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="hud.html">HUD</a>
+        <a href="sensibilidade.html">Sensibilidade</a>
+        <a href="treino.html">Treino</a>
+        <a href="guias.html">Guias</a>
+    </nav>
+</header>
+
+<section class="banner">
+    <h2>Bem-vindo!</h2>
+
+    <p>
+        Organize sua HUD, registre sensibilidades,
+        monte uma rotina de treino e acompanhe
+        sua evolução.
+    </p>
+
+    <a href="hud.html" class="botao">
+        Começar
+    </a>
+
+</section>
+
+<section class="cards">
+
+<div class="card">
+<h3>Editor de HUD</h3>
+<p>Monte sua HUD personalizada.</p>
+</div>
+
+<div class="card">
+<h3>Sensibilidade</h3>
+<p>Salve várias configurações.</p>
+</div>
+
+<div class="card">
+<h3>Treino</h3>
+<p>Crie uma rotina diária.</p>
+</div>
+
+<div class="card">
+<h3>Guias</h3>
+<p>Dicas de armas, personagens e estratégias.</p>
+</div>
+
+</section>*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#111;
+    color:#fff;
+}
+
+header{
+    background:#ff7b00;
+    padding:20px;
+    text-align:center;
+}
+
+header h1{
+    margin-bottom:15px;
+}
+
+nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:black;
+}
+
+.banner{
+    padding:70px 20px;
+    text-align:center;
+}
+
+.banner h2{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.banner p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.6;
+}
+
+.botao{
+    display:inline-block;
+    margin-top:30px;
+    background:#ff7b00;
+    color:white;
+    padding:14px 28px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.botao:hover{
+    background:#ff9500;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:40px;
+}
+
+.card{
+    background:#1f1f1f;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card h3{
+    color:#ff7b00;
+    margin-bottom:10px;
+}
+
+footer{
+    background:#000;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+@media(max-width:768px){
+    .banner h2{
+        font-size:28px;
+    }
+
+    nav{
+        flex-direction:column;
+    }
+}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FF Helper - Editor de HUD</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+.editor{
+    display:flex;
+    justify-content:center;
+    padding:30px;
+}
+
+.tela{
+    width:360px;
+    height:640px;
+    background:#222;// FF Helper - app.js
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    console.log("FF Helper iniciado!");
+
+    // Saudação
+    const hora = new Date().getHours();
+    let saudacao = "Bem-vindo!";
+
+    if (hora < 12) {
+        saudacao = "Bom dia!";
+    } else if (hora < 18) {
+        saudacao = "Boa tarde!";
+    } else {
+        saudacao = "Boa noite!";
+    }
+
+    const titulo = document.querySelector(".banner h2");
+    if (titulo) {
+        titulo.textContent = saudacao + " ao FF Helper";
+    }
+
+    // Contador de visitas
+    let visitas = Number(localStorage.getItem("visitas")) || 0;
+    visitas++;
+    localStorage.setItem("visitas", visitas);
+
+    console.log("Visitas:", visitas);
+});// FF Helper - HUD Editor
+
+const botoes = document.querySelectorAll(".botao");
+
+botoes.forEach(botao => {
+
+    let arrastando = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    botao.addEventListener("mousedown", iniciar);
+    botao.addEventListener("touchstart", iniciar);
+
+    function iniciar(e){
+        arrastando = true;
+
+        const toque = e.touches ? e.touches[0] : e;
+
+        const rect = botao.getBoundingClientRect();
+
+        offsetX = toque.clientX - rect.left;
+        offsetY = toque.clientY - rect.top;
+    }
+
+    document.addEventListener("mousemove", mover);
+    document.addEventListener("touchmove", mover);
+
+    function mover(e){
+
+        if(!arrastando) return;
+
+        const tela = document
+            .getElementById("tela")
+            .getBoundingClientRect();
+
+        const toque = e.touches ? e.touches[0] : e;
+
+        botao.style.left =
+            (toque.clientX - tela.left - offsetX) + "px";
+
+        botao.style.top =
+            (toque.clientY - tela.top - offset <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FF Helper - Sensibilidade</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Calculadora de Sensibilidade</h1>
+
+<nav>
+
+<a href="index.html">Início</a>
+<a href="hud.html">HUD</a>
+<a href="treino.html">Treino</a>
+<a href="guias.html">Guias</a>
+
+</nav>
+
+</header>
+
+<div class="cards">
+
+<div class="card">
+
+<h2>Minha Sensibilidade</h2>
+
+<label>Geral</label>
+<input type="range" id="geral" min="0" max="200" value="100">
+<p id="vgeral">100</p>
+
+<label>Ponto Vermelho</label>
+<input type="range" id="vermelho" min="0" max="200" value="100">
+<p id="vvermelho">100</p>
+
+<label>Mira 2x</label>
+<input type="range" id="x2" min="0" max="200" value="100">
+<p id="vx2">100</p>
+
+<label>Mira 4x</label>
+<input type="range" id="x4" min="0" max="200" value="100">
+<p id="vx4">100</p>
+
+<label>AWM</label>
+<input type="range" id="awm" min="0" max="200" value="100">
+<p id="vawm">100</p>
+
+<label>Olhadinha</label>
+<input type="range" id="olhadinha" min="0" max="200" value="100">
+<p id="volhadinha">100</p>
+
+<br><br>
+
+<button onclick="salvarSensibilidade()">
+Salvar
+</button>
+
+</div>
+
+</div>
+
+<script src="js/sensibilidade.js"></script>
+
+</body>
+</html>// FF Helper - Sensibilidade
+
+const campos = [
+    "geral",
+    "vermelho",
+    "x2",
+    "x4",
+    "awm",
+    "olhadinha"
+];
+
+// Atualiza os números ao mover os controles
+campos.forEach(id => {
+
+    const input = document.getElementById(id);
+    const valor = document.getElementById("v" + id);
+
+    if (!input || !valor) return;
+
+    valor.innerText = input.value;
+
+    input.addEventListener("input", () => {
+        valor.innerText = input.value;
+    });
+
+});
+
+// Salvar
+function salvarSensibilidade(){
+
+    const dados = {};
+
+    campos.forEach(id => {
+        dados[id] = document.getElementById(id).value;
+    });
+
+    localStorage.setItem(
+        "ffhelper_sensibilidade",
+        JSON.stringify(dados)
+    );
+
+    alert("Sensibilidade salva com sucesso!");
+
+}
+
+// Carregar
+function carregarSensibilidade(){
+
+    const dados = JSON.parse(
+        localStorage.getItem("ffhelper_sensibilidade")
+    );
+
+    if(!dados) return;
+
+    campos.forEach(id => {
+
+        if(dados[id]){
+
+            document.getElementById(id).value = dados[id];
+
+            document.getElementById("v"+id).innerText = dados[id];
+
+        }
+
+    });
+
+}
+
+carregarSensibilidade();<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FF Helper - Rotina de Treino</title>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Rotina de Treino</h1>
+
+<nav>
+<a href="index.html">Início</a>
+<a href="hud.html">HUD</a>
+<a href="sensibilidade.html">Sensibilidade</a>
+<a href="guias.html">Guias</a>
+</nav>
+</header>
+
+<section class="cards">
+
+<div class="card">
+
+<h2>Gerador de Rotina</h2>
+
+<p>Escolha quanto tempo você tem disponível:</p>
+
+<select id="tempo">
+<option value="30">30 minutos</option>
+<option value="60">1 hora</option>
+<option value="90">1 hora e 30 minutos</option>
+<option value="120">2 horas</option>
+</select>
+
+<br><br>
+
+<button onclick="gerarRotina()">
+Gerar Rotina
+</button>
+
+<hr style="margin:20px 0;">
+
+<div id="resultado">
+Sua rotina aparecerá aqui.
+</div>
+
+</div>
+
+</section>
+
+<script src="js/treino.js"></script>
+
+</body>
+</html>// FF Helper - Gerador de Rotina
+
+const atividades = [
+    "Treinar movimentação por 10 minutos.",
+    "Treinar puxada de mira em modo treino.",
+    "Praticar precisão com armas de curto alcance.",
+    "Treinar controle de recuo.",
+    "Praticar uso de granadas de gel.",
+    "Jogar uma partida focando apenas em posicionamento.",
+    "Treinar troca rápida de armas.",
+    "Praticar mira com rifles.",
+    "Assistir ao replay de uma partida para identificar erros.",
+    "Jogar uma partida ranqueada aplicando o treino."
+];
+
+function gerarRotina() {
+
+    const tempo = parseInt(document.getElementById("tempo").value);
+
+    let quantidade = 3;
+
+    if (tempo >= 60) quantidade = 5;
+    if (tempo >= 90) quantidade = 7;
+    if (tempo >= 120) quantidade = 8;
+
+    const copia = [...atividades];
+    let rotina = [];
+
+    while (rotina.length < quantidade && copia.length > 0) {
+
+        const indice = Math.floor(Math.random() * copia.length);
+
+        rotina.push(copia[indice]);
+
+        copia.splice(indice, 1);
+    }
+
+    let html = "<h3>Sua rotina de hoje</h3><ol>";
+
+    rotina.forEach(item => {
+        html += `<li>${item}</li>`;
+    });
+
+    html += "</ol>";
+
+    document.getElementById("resultado").innerHTML = html;
+
+    localStorage.setItem(
+        "ultima_rotina_ff<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FF Helper - Guias</title>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+
+<h1>Guias do FF Helper</h1>
+
+<nav>
+<a href="index.html">Início</a>
+<a href="hud.html">HUD</a>
+<a href="sensibilidade.html">Sensibilidade</a>
+<a href="treino.html">Treino</a>
+</nav>
+
+</header>
+
+<section class="cards">
+
+<div class="card">
+
+<h2>🎯 Mira</h2>
+
+<p>
+• Ajuste sua sensibilidade conforme seu dispositivo.<br>
+• Pratique movimentação e controle da mira.<br>
+• Faça sessões curtas e frequentes de treino.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🔫 Armas</h2>
+
+<p>
+• Escolha armas adequadas ao seu estilo de jogo.<br>
+• Treine controle de recuo.<br>
+• Conheça o alcance ideal de cada categoria de arma.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🛡️ Posicionamento</h2>
+
+<p>
+• Evite áreas totalmente abertas.<br>
+• Use cobertura sempre que possível.<br>
+• Observe o minimapa e a zona segura.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🏃 Movimentação</h2>
+
+<p>
+• Alterne direção durante confrontos.<br>
+• Pratique saltos e agachamentos de forma consciente.<br>
+• Evite permanecer parado ao trocar tiros.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>📅 Rotina Recomendada</h2>
+
+<p>
+10 min de aquecimento.<br>
+20 min de treino de mira.<br>
+20 min de movimentação.<br>
+30 min de partidas aplicando o treino.
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>FF Helper © 2026</p>
+
+</footer>
+
+</body>
+
+</html>{
+  "name": "FF Helper",
+  "short_name": "FFHelper",
+  "description": "Ferramentas para organizar HUD, registrar sensibilidade, criar rotinas de treino e consultar guias para jogadores de Free Fire.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#ff7b00",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}const CACHE_NAME = "ff-helper-v1";
+
+const FILES_TO_CACHE = [
+  "/",
+  "/index.html",
+  "/hud.html",
+  "/sensibilidade.html",
+  "/treino.html",
+  "/guias.html",
+  "/css/style.css",
+  "/js/app.js",
+  "/js/hud.js",
+  "/js/sensibilidade.js",
+  "/js/treino.js",
+  "/manifest.json"
+];
+
+// Instala o cache
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(FILES_TO_CACHE))
+  );
+});
+
+// Remove caches antigos
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
+    )
+  );
+});
+
+// Responde usando cache primeiro
+self.addEventListener("fetch", event => {
+  event.respondWith(
+    caches.match(event.request)
+      .then(response => response || fetch(event.request))
+  );
+});User-agent: *
+
+Allow: /
+
+Sitemap: https://SEU-DOMINIO.com/sitemap.xml<?xml version="1.0" encoding="UTF-8"?>
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+<url>
+<loc>https://SEU-DOMINIO.com/</loc>
+</url>
+
+<url>
+<loc>https://SEU-DOMINIO.com/hud.html</loc>
+</url>
+
+<url>
+<loc>https://SEU-DOMINIO.com/sensibilidade.html</loc>
+</url>
+
+<url>
+<loc>https://SEU-DOMINIO.com/treino.html</loc>
+</url>
+
+<url>
+<loc>https://SEU-DOMINIO.com/guias.html</loc>
+</url>
+
+</urlset>
